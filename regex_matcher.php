@@ -22,9 +22,7 @@
           rows="8" 
           class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm p-2" 
           placeholder="Enter your text here..."
-        >
-          <?php echo htmlspecialchars($_POST['text'] ?? ''); ?>
-        </textarea>
+        ><?php echo htmlspecialchars($_POST['text'] ?? ''); ?></textarea>
       </div>
 
       <!-- An input field for the user to enter a regular expression -->
@@ -85,7 +83,7 @@
         echo "<div class='mt-6 p-4 bg-red-100 text-red-700 border border-red-200 rounded-md'>Please enter a regular expression.</div>";
       } else {
         // Join modifier with the regular expression
-        $pattern = '/' . trim($regex, '/') . '/' . $modifier;
+        $pattern = '/' . trim($regex, '/') . '/' . $modifiers;
         // Array to store matches
         $matches = [];
         /**
@@ -130,39 +128,39 @@
 
     <hr class="my-8 border-gray-300">
 
-        <!-- Display explanations for common regex patterns. -->
-        <div class="mt-8">
-            <h2 class="text-2xl font-semibold mb-4 text-gray-800">Common Regex Patterns & Modifiers</h2>
-            <div class="space-y-6 text-gray-700">
-                <div>
-                    <h3 class="text-xl font-medium text-gray-800">Common Patterns</h3>
-                    <ul class="list-disc list-inside space-y-2 mt-2">
-                        <li><strong>`.`</strong> - Matches any character (except newline).</li>
-                        <li><strong>`[abc]`</strong> - Matches one of the characters inside the brackets (a, b, or c).</li>
-                        <li><strong>`[0-9]`</strong> - Matches any digit from 0 to 9.</li>
-                        <li><strong>`\d`</strong> - Matches any digit (shorthand for `[0-9]`).</li>
-                        <li><strong>`\w`</strong> - Matches any word character (alphanumeric and underscore).</li>
-                        <li><strong>`\s`</strong> - Matches any whitespace character (space, tab, newline).</li>
-                        <li><strong>`*`</strong> - Matches the preceding item 0 or more times.</li>
-                        <li><strong>`+`</strong> - Matches the preceding item 1 or more times.</li>
-                        <li><strong>`?`</strong> - Matches the preceding item 0 or 1 time.</li>
-                        <li><strong>`^`</strong> - Matches the beginning of the string.</li>
-                        <li><strong>`$`</strong> - Matches the end of the string.</li>
-                    </ul>
-                </div>
-                
-                <!-- Display explanations for modifiers. -->
-                <div>
-                    <h3 class="text-xl font-medium text-gray-800">Modifiers</h3>
-                    <ul class="list-disc list-inside space-y-2 mt-2">
-                        <li><strong>`i` (Case-insensitive):</strong> The pattern will match regardless of case. For example, `/apple/i` will match "Apple", "apple", and "APPLE".</li>
-                        <li><strong>`m` (Multiline):</strong> Changes the behavior of `^` and `$` to match the start and end of each line, not just the start and end of the entire string.</li>
-                        <li><strong>`s` (Dotall):</strong> Allows the dot (`.`) to match all characters, including newline characters (`\n`). Without this, `.` does not match newlines.</li>
-                        <li><strong>`u` (Unicode):</strong> Treats the pattern as UTF-8. This is important for matching non-ASCII characters correctly.</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- Display explanations for common regex patterns. -->
+    <div class="mt-8">
+      <h2 class="text-2xl font-semibold mb-4 text-gray-800">Common Regex Patterns & Modifiers</h2>
+      <div class="space-y-6 text-gray-700">
+        <div>
+          <h3 class="text-xl font-medium text-gray-800">Common Patterns</h3>
+          <ul class="list-disc list-inside space-y-2 mt-2">
+            <li><strong>`.`</strong> - Matches any character (except newline).</li>
+            <li><strong>`[abc]`</strong> - Matches one of the characters inside the brackets (a, b, or c).</li>
+            <li><strong>`[0-9]`</strong> - Matches any digit from 0 to 9.</li>
+            <li><strong>`\d`</strong> - Matches any digit (shorthand for `[0-9]`).</li>
+            <li><strong>`\w`</strong> - Matches any word character (alphanumeric and underscore).</li>
+            <li><strong>`\s`</strong> - Matches any whitespace character (space, tab, newline).</li>
+            <li><strong>`*`</strong> - Matches the preceding item 0 or more times.</li>
+            <li><strong>`+`</strong> - Matches the preceding item 1 or more times.</li>
+            <li><strong>`?`</strong> - Matches the preceding item 0 or 1 time.</li>
+            <li><strong>`^`</strong> - Matches the beginning of the string.</li>
+            <li><strong>`$`</strong> - Matches the end of the string.</li>
+          </ul>
         </div>
+
+        <!-- Display explanations for modifiers. -->
+        <div>
+          <h3 class="text-xl font-medium text-gray-800">Modifiers</h3>
+            <ul class="list-disc list-inside space-y-2 mt-2">
+              <li><strong>`i` (Case-insensitive):</strong> The pattern will match regardless of case. For example, `/apple/i` will match "Apple", "apple", and "APPLE".</li>
+              <li><strong>`m` (Multiline):</strong> Changes the behavior of `^` and `$` to match the start and end of each line, not just the start and end of the entire string.</li>
+              <li><strong>`s` (Dotall):</strong> Allows the dot (`.`) to match all characters, including newline characters (`\n`). Without this, `.` does not match newlines.</li>
+              <li><strong>`u` (Unicode):</strong> Treats the pattern as UTF-8. This is important for matching non-ASCII characters correctly.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
     </div>
 
