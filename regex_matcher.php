@@ -71,5 +71,62 @@
       </div>
             
     </form>
+  
+    <?php
+    // Check if the form was submitted via POST
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+      // Declare variables
+      $text = $_POST['text'] ?? '';
+      $regex = $_POST['regex'] ?? '';
+      $modifiers = implode('', $_POST['modifiers'] ?? []);
+      
+      // Check if the Regular Expression is empty
+      if (empty($regex)) {
+        echo "<div class='mt-6 p-4 bg-red-100 text-red-700 border border-red-200 rounded-md'>Please enter a regular expression.</div>";
+      } else {
+        // Join modifier with the regular expression
+        $pattern = '/' . trim($regex, '/') . '/' . $modifier;
+        // Array to store matches
+        $matches = [];
+        /**
+         * Use preg_match_all() to find all matches of the regular expression in the sample text
+         * @param symbol @ The @ symbol prepends to suppress PHP warnings, which allows for custom error handling.
+         * @param string $pattern The regular expression and modifier.
+         * @param string $text The sample text to use.
+         * @param array $matches The array to store matches found.
+         * @param flags PREG_OFFSET_CAPTURE The flag to enable captures of the matched text, as well as, its character position within the original string.
+         */
+        $success = @preg_match_all($pattern, $text, $matches, PREG_OFFSET_CAPTURE);
+
+        echo "<div class='mt-6 p-6 bg-gray-50 rounded-lg shadow-inner'>";
+        echo "<h2 class='text-xl font-semibold mb-4 text-gray-800'>Results</h2>";
+
+        if ($success === false) {
+          echo "<div class='p-4 bg-red-100 text-red-700 border border-red-200 rounded-md'>Error: Invalid regular expression. Please check your syntax.</div>";
+        } else {
+          // Display the number of matches found
+          $total_matches = count($matches[0]);
+          echo "<p class='text-lg font-bold'>Number of Matches Found: <span class='text-indigo-600'>$total_matches</span></p>";
+          
+          // Display the list of matches if any
+          if ($total_matches > 0) {
+            echo "<h3 class='text-lg font-semibold mt-4 text-gray-800'>List of Matches:</h3>";
+            echo "<ul class='list-disc list-inside space-y-1 mt-2 text-gray-700'>";
+            // Loop through each match and display its text and position
+            foreach ($matches[0] as $match) {
+              $match_text = htmlspecialchars($match[0]);
+              $match_pos = $match[1];
+              echo "<li>Match: '<strong>{$match_text}</strong>' at position: {$match_pos}</li>";
+            }
+            echo "</ul>";
+          } else {
+            echo "<p class='mt-4 text-gray-700'>No matches found.</p>";
+          }
+        }
+        echo "</div>";
+      }
+    }
+    ?>
+    </div>
   </body>
 </html>
